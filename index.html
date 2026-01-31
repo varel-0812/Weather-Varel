@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Varel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="icon" type="image/x-icon" href="icons/01d.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-code logo-icon"></i>
+                <div>
+                    <div class="logo-text">WeatherVarel</div>
+                    <div class="tagline">// Real-time Weather Intelligence</div>
+                </div>
+            </div>
+            <div class="timestamp" id="timestamp">
+                <!-- Timestamp akan diisi oleh JavaScript -->
+            </div>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" class="search-input" id="cityInput" placeholder="Enter city name (e.g., Jakarta, London, Tokyo)">
+                <button class="location-btn" id="locationBtn" title="Use current location">
+                    <i class="fas fa-location-arrow"></i>
+                </button>
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+
+        <main class="dashboard">
+            <!-- Current Weather Card -->
+            <div class="weather-card current-weather">
+                <div class="current-main">
+                    <div class="location-info">
+                        <h1 id="cityName">Loading...</h1>
+                        <div class="date" id="currentDate">-- -- ----</div>
+                        <div class="weather-condition">
+                            <div class="condition-icon">
+                                <i class="fas fa-sun" id="weatherIcon"></i>
+                            </div>
+                            <div class="condition-text" id="weatherDescription">--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="temp-display">
+                        <div class="temp-value" id="currentTemp">--</div>
+                        <div class="temp-unit">°C</div>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-temperature-high"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Feels Like</h3>
+                            <div class="detail-value" id="feelsLike">--°C</div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Humidity</h3>
+                            <div class="detail-value" id="humidity">--%</div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Wind Speed</h3>
+                            <div class="detail-value" id="windSpeed">-- m/s</div>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-compress-alt"></i>
+                        </div>
+                        <div class="detail-info">
+                            <h3>Pressure</h3>
+                            <div class="detail-value" id="pressure">-- hPa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-Day Forecast -->
+            <div class="weather-card forecast-container">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-alt"></i> 5-Day Forecast
+                </h2>
+                <div class="forecast-days" id="forecastDays">
+                    <!-- Forecast items akan diisi oleh JavaScript -->
+                    <div class="forecast-placeholder">
+                        <p>Loading forecast data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hourly Forecast -->
+            <div class="weather-card">
+                <h2 class="section-title">
+                    <i class="fas fa-clock"></i> Today's Forecast
+                </h2>
+                <div class="hourly-container">
+                    <div class="hourly-scroll" id="hourlyForecast">
+                        <!-- Hourly items akan diisi oleh JavaScript -->
+                        <div class="hourly-placeholder">
+                            <p>Loading hourly data...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="weather-card">
+                <h2 class="section-title">
+                    <i class="fas fa-info-circle"></i> Weather Details
+                </h2>
+                <div class="additional-info">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Sunrise</div>
+                            <div class="info-value" id="sunrise">--:--</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Sunset</div>
+                            <div class="info-value" id="sunset">--:--</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Visibility</div>
+                            <div class="info-value" id="visibility">-- km</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">UV Index</div>
+                            <div class="info-value" id="uvIndex">--</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Cloudiness</div>
+                            <div class="info-value" id="cloudiness">--%</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Last Updated</div>
+                            <div class="info-value" id="lastUpdated">--:--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="api-info">
+                    <i class="fas fa-database"></i> Powered by OpenWeatherMap API
+                </div>
+                <div class="dev-info">
+                    <i class="fas fa-code"></i> Weather Dashboard 2026 By Varel | @WebRel
+                </div>
+                <div class="refresh-info">
+                    <button id="refreshBtn" class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="utils.js"></script>
+    <script src="weather.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
